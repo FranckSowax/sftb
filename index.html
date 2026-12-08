@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFTB Group — Marketing & solutions pour fast-foods · France & Afrique</title>
+<meta name="description" content="SFTB Group, l'agence social media spécialiste du fast-food. Marketing, contenus, publicité locale et solutions de commande pour burgers, tacos, chicken et snacks en France et en Afrique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#F5C400;
+  --ink:#07182B;
+  --navy:#0B3A66;
+  --pink:#EA2C59;
+  --paper:#FFFCF2;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --wrap:min(1180px,92vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+svg{display:block;max-width:100%}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.6em}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;flex:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;gap:.6em;font-weight:600;font-size:1rem;padding:1em 1.5em;border:2px solid var(--ink);background:var(--ink);color:var(--sun);cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:5px 5px 0 var(--pink);font-family:var(--body)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--pink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:var(--sun);transform:none}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(245,196,0,.94);backdrop-filter:blur(8px);box-shadow:0 2px 0 var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.04em;display:flex;align-items:center;gap:.45em}
+.logo i{width:.75em;height:.75em;background:var(--pink);border-radius:50%;display:inline-block;box-shadow:.32em 0 0 var(--ink)}
+.logo small{font-family:var(--body);font-weight:500;font-size:.62rem;letter-spacing:.22em;margin-left:.9em;text-transform:uppercase}
+.nav ul{display:flex;gap:2.2rem;list-style:none;font-weight:500;font-size:.95rem}
+.nav ul a{position:relative;padding:.3em 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:.7em 1.1em;font-size:.9rem;box-shadow:3px 3px 0 var(--pink)}
+.burger{display:none;background:none;border:2px solid var(--ink);width:44px;height:44px;cursor:pointer;position:relative}
+.burger span,.burger span::before{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--ink);top:16px}
+.burger span::before{left:0;right:0;top:8px}
+
+.hero{background:var(--sun);position:relative;padding:150px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ink) 1.2px,transparent 1.2px);background-size:22px 22px;opacity:.09;mask-image:linear-gradient(120deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(120deg,transparent 35%,#000 100%)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:3rem;align-items:end;position:relative}
+.hero h1{font-size:clamp(2.2rem,5.4vw,5.6rem);margin:1.4rem 0 1.8rem}
+.hero h1 .line{display:block;overflow:hidden;padding:.04em 0 .08em;white-space:nowrap}
+.hero h1 .line span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+.hero h1 em{font-style:normal;color:var(--paper);background:var(--ink);padding:0 .14em;display:inline-block;transform:rotate(-2deg)}
+.hero h1 u{text-decoration:none;position:relative;white-space:nowrap;z-index:0}
+.hero h1 u::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;background:var(--pink);z-index:-1;transform:skewX(-12deg)}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.hero p.lead{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:34em;margin-bottom:1.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.2rem;list-style:none}
+.tags li{font-family:var(--display);font-weight:600;font-size:.9rem;border:2px solid var(--ink);padding:.3em .85em;border-radius:99px;background:var(--paper)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;padding-bottom:5rem}
+.fade{animation:fade .8s .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.stage{position:relative;height:600px;animation:fade 1s .3s both}
+.phone{position:absolute;left:50%;bottom:-70px;width:300px;height:610px;margin-left:-150px;background:var(--ink);border-radius:44px;padding:12px;transform:rotate(6deg);box-shadow:-18px 18px 0 var(--navy)}
+.screen{background:var(--paper);height:100%;border-radius:34px;overflow:hidden;position:relative}
+.screen::before{content:"";position:absolute;top:10px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--ink);border-radius:20px;z-index:3}
+.feed{padding:46px 12px 0;animation:scrollfeed 16s linear infinite}
+@keyframes scrollfeed{0%,12%{transform:translateY(0)}45%,58%{transform:translateY(-300px)}90%,100%{transform:translateY(-600px)}}
+.post{border:2px solid var(--ink);border-radius:16px;margin-bottom:12px;overflow:hidden;background:#fff}
+.post .top{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:.72rem;font-weight:600}
+.post .top b{width:22px;height:22px;border-radius:50%;background:var(--pink)}
+.post .media{height:190px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1;text-align:center;padding:1rem}
+.m1{background:var(--pink);color:var(--paper)}
+.m2{background:var(--navy);color:var(--sun)}
+.m3{background:var(--sun);color:var(--ink)}
+.m4{background:var(--ink);color:var(--paper)}
+.post .bar{display:flex;gap:10px;padding:8px 10px}
+.post .bar svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2}
+.post .bar svg.on{fill:var(--pink);stroke:var(--pink)}
+.sticker{position:absolute;font-family:var(--display);font-weight:800;border:2px solid var(--ink);padding:.5em .9em;background:var(--paper);box-shadow:4px 4px 0 var(--ink);font-size:.95rem;animation:bob 5s ease-in-out infinite;z-index:4}
+.s1{top:70px;left:-10px;transform:rotate(-8deg);background:var(--pink);color:var(--paper)}
+.s2{top:250px;right:-6px;transform:rotate(5deg);animation-delay:-1.6s}
+.s3{bottom:110px;left:6px;transform:rotate(-3deg);background:var(--navy);color:var(--sun);animation-delay:-3s}
+@keyframes bob{50%{translate:0 -12px}}
+
+.marquee{background:var(--ink);color:var(--sun);overflow:hidden;position:relative;z-index:2}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.track span{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3vw,2.4rem);padding:.55em .7em;white-space:nowrap;display:flex;align-items:center;gap:.7em}
+.track span::after{content:"✺";color:var(--pink)}
+.track span:nth-child(even){color:var(--paper)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3.5rem}
+.head h2{font-size:clamp(2.4rem,5.4vw,4.6rem);margin-top:1rem}
+.head p{font-size:1.1rem;max-width:30em;justify-self:end}
+
+.intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
+.intro .big{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.2vw,2.7rem);line-height:1.12;letter-spacing:-.02em}
+.intro .big mark{background:var(--sun);color:inherit;padding:0 .12em}
+.intro aside{border-left:2px solid var(--ink);padding-left:1.6rem}
+.intro aside p{margin-top:1rem}
+
+.services{background:var(--ink);color:var(--paper)}
+.services .eyebrow{color:var(--sun)}
+.sub{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:.02em;display:flex;align-items:center;gap:1rem;margin:0 0 1.2rem;color:var(--sun)}
+.sub::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
+.sub.two{margin-top:3.5rem;color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2);border-left:1px solid rgba(255,255,255,.2)}
+.card{padding:2.2rem 1.8rem 2.6rem;border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);position:relative;overflow:hidden;transition:color .35s;min-height:280px;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;inset:0;background:var(--sun);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:0}
+.sol .card::before{background:var(--pink)}
+.card:hover::before{transform:none}
+.card:hover{color:var(--ink)}
+.sol .card:hover{color:var(--paper)}
+.card>*{position:relative;z-index:1}
+.card .n{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--pink);margin-bottom:auto;transition:color .35s}
+.sol .card .n{color:var(--sun)}
+.card h3{font-size:1.7rem;margin:2.2rem 0 .8rem;line-height:1}
+.card p{font-size:.98rem;opacity:.88}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+.card li{font-size:.74rem;font-weight:600;border:1px solid currentColor;padding:.25em .7em;border-radius:99px}
+
+.bridge{background:var(--sun);position:relative;overflow:hidden}
+.bridge-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:stretch}
+.zone{background:var(--paper);border:2px solid var(--ink);padding:2.2rem;box-shadow:8px 8px 0 var(--ink)}
+.zone.af{background:var(--navy);color:var(--paper);box-shadow:8px 8px 0 var(--pink)}
+.zone h3{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.zone .clock{font-family:var(--display);font-weight:600;font-size:1rem;margin-top:.5rem;display:flex;gap:1.2rem;flex-wrap:wrap;opacity:.9}
+.zone .clock b{font-variant-numeric:tabular-nums}
+.zone p{margin:1.4rem 0}
+.zone ul{list-style:none;border-top:1px solid currentColor}
+.zone li{padding:.75em 0;border-bottom:1px solid currentColor;font-weight:500;display:flex;gap:.8em}
+.zone li::before{content:"→";color:var(--pink)}
+.zone.af li::before{color:var(--sun)}
+.link{display:grid;place-items:center;width:96px}
+.link div{width:96px;height:96px;border-radius:50%;background:var(--pink);color:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2rem;animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+.step{counter-increment:s;border-top:4px solid var(--ink);padding-top:1.4rem}
+.step::before{content:"0" counter(s);font-family:var(--display);font-weight:800;font-size:4.4rem;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink);display:block;margin-bottom:1rem;transition:color .3s}
+.step:hover::before{color:var(--sun)}
+.step h3{font-size:1.45rem;margin-bottom:.6rem}
+
+.contact{background:var(--pink);color:var(--paper);position:relative;overflow:hidden}
+.contact::after{content:"SFTB";position:absolute;right:-.06em;bottom:-.28em;font-family:var(--display);font-weight:800;font-size:38vw;line-height:1;color:rgba(7,24,43,.1);pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;position:relative;z-index:1}
+.contact h2{font-size:clamp(2.8rem,6.2vw,5.4rem);margin:1rem 0 1.6rem}
+.contact h2 span{color:var(--sun)}
+.coords{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.coords h4{font-family:var(--display);font-size:1.25rem;margin-bottom:.4rem}
+.coords a{border-bottom:1px solid currentColor}
+form{background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:2rem;box-shadow:10px 10px 0 var(--ink);display:grid;gap:1.1rem}
+label{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:grid;gap:.45rem}
+input,select,textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;padding:.85em 1em;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:4px 4px 0 var(--sun)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+form .btn{justify-content:center;box-shadow:5px 5px 0 var(--sun)}
+form .btn:hover{box-shadow:8px 8px 0 var(--sun)}
+
+footer{background:var(--ink);color:var(--paper);padding:2.4rem 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+footer .logo{color:var(--sun)}
+footer .logo i{box-shadow:.32em 0 0 var(--paper)}
+footer nav{display:flex;gap:1.6rem}
+footer nav a:hover{color:var(--sun)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .nav ul{position:fixed;inset:76px 0 auto 0;background:var(--sun);flex-direction:column;gap:0;border-block:2px solid var(--ink);display:none}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:1.1em 4vw;border-bottom:1px solid rgba(7,24,43,.2)}
+  .nav>.btn{display:none}
+  .burger{display:block}
+  .hero{padding-top:120px}
+  .hero h1{font-size:clamp(2.2rem,9.4vw,5rem)}
+  .hero-grid,.intro-grid,.head,.contact-grid{grid-template-columns:1fr}
+  .hero-cta{padding-bottom:1rem}
+  .stage{height:460px}
+  .head p{justify-self:start}
+  .cards{grid-template-columns:1fr 1fr}
+  .bridge-grid{grid-template-columns:1fr}
+  .link{width:100%;height:80px}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .cards,.steps,.row,.coords{grid-template-columns:1fr}
+  .card{min-height:0}
+  .logo small{display:none}
+  .s2{right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="SFTB Group — accueil"><i></i>SFTB<small>Group</small></a>
+    <ul id="menu">
+      <li><a href="#agence">L'agence</a></li>
+      <li><a href="#services">Marketing & solutions</a></li>
+      <li><a href="#zones">France & Afrique</a></li>
+      <li><a href="#methode">Méthode</a></li>
+    </ul>
+    <a href="#contact" class="btn">Parlons-en <span class="arr">→</span></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow fade">Le spécialiste social media du fast-food · France & Afrique</span>
+      <h1>
+        <span class="line"><span>Des réseaux</span></span>
+        <span class="line"><span>qui donnent <em>faim.</em></span></span>
+        <span class="line"><span>Des <u>salles pleines.</u></span></span>
+      </h1>
+      <p class="lead fade">SFTB Group est l'agence marketing des fast-foods. Nous faisons saliver sur les réseaux sociaux, puis nous transformons l'envie en commandes grâce à des solutions pensées pour la restauration rapide.</p>
+      <ul class="tags fade" aria-label="Enseignes accompagnées">
+        <li>Burgers</li><li>Tacos</li><li>Chicken</li><li>Pizzas</li><li>Kebabs</li><li>Snacks & grillades</li>
+      </ul>
+      <div class="hero-cta fade">
+        <a href="#contact" class="btn">Booster mon fast-food <span class="arr">→</span></a>
+        <a href="#services" class="btn ghost">Voir nos solutions</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="sticker s1">♥ Trop faim</div>
+      <div class="sticker s2">Commande reçue</div>
+      <div class="sticker s3">↗ Envoyé aux potes</div>
+      <div class="phone"><div class="screen"><div class="feed">
+        <div class="post"><div class="top"><b></b>votre.fastfood</div><div class="media m1">Le double smash est arrivé.</div><div class="bar"><svg class="on" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></div></div>
+        <div class="post"><div class="top"><b style="background:var(--sun)"></b>votre.fastfood</div><div class="media m2">Menu midi, prêt en 5 min.</div><div class="bar"><svg class="on" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></div></div>
+        <div class="post"><div class="top"><b style="background:var(--navy)"></b>votre.fastfood</div><div class="media m3">Commandez sur WhatsApp.</div><div class="bar"><svg class="on" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></div></div>
+        <div class="post"><div class="top"><b></b>votre.fastfood</div><div class="media m4">Ouvert tard ce soir.</div><div class="bar"><svg class="on" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></div></div>
+      </div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Burgers</span><span>Instagram</span><span>Tacos</span><span>TikTok</span><span>Chicken</span><span>Facebook</span><span>Pizzas</span><span>WhatsApp</span><span>Kebabs</span><span>Snapchat</span>
+    <span>Burgers</span><span>Instagram</span><span>Tacos</span><span>TikTok</span><span>Chicken</span><span>Facebook</span><span>Pizzas</span><span>WhatsApp</span><span>Kebabs</span><span>Snapchat</span>
+  </div>
+</div>
+
+<section class="intro" id="agence">
+  <div class="wrap intro-grid">
+    <aside class="rv">
+      <span class="eyebrow">L'agence</span>
+      <p>SFTB Group ne fait qu'une chose, et la fait à fond : le marketing des fast-foods sur les réseaux sociaux.</p>
+      <p>Coup de feu du midi, pic du vendredi soir, livraison, nouveautés à la carte : nous connaissons votre rythme et nous construisons votre communication autour.</p>
+    </aside>
+    <p class="big rv">Dans la restauration rapide, on mange d'abord <mark>avec les yeux, sur son téléphone</mark>. Notre métier : que votre burger, votre tacos ou votre poulet soit celui qu'on voit, qu'on partage et <mark>qu'on commande ce soir</mark> — à Paris comme à Libreville.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Marketing & solutions</span><h2>Tout pour remplir votre comptoir.</h2></div>
+      <p class="rv">Un volet marketing pour donner envie, un volet solutions pour encaisser la demande. Ensemble ou à la carte.</p>
+    </div>
+
+    <p class="sub rv">Marketing fast-food</p>
+    <div class="cards">
+      <article class="card rv"><span class="n">01</span><h3>Stratégie social food</h3><p>Audit de vos comptes et de vos concurrents de quartier, positionnement, ligne éditoriale et calendrier calé sur vos temps forts.</p><ul><li>Audit</li><li>Ligne éditoriale</li><li>Calendrier</li></ul></article>
+      <article class="card rv"><span class="n">02</span><h3>Contenus qui font saliver</h3><p>Tournages en cuisine, Reels et TikTok, photos produit, visuels de menus et de promotions pensés pour le mobile.</p><ul><li>Vidéo food</li><li>Photo</li><li>Design de menus</li></ul></article>
+      <article class="card rv"><span class="n">03</span><h3>Community management</h3><p>Publication, réponses aux messages et aux commentaires, gestion des avis clients : votre enseigne reste réactive, même en plein rush.</p><ul><li>Animation</li><li>Messages</li><li>Avis clients</li></ul></article>
+      <article class="card rv"><span class="n">04</span><h3>Publicité locale</h3><p>Campagnes Meta et TikTok Ads ciblées autour de votre point de vente et de votre zone de livraison, aux heures où l'on a faim.</p><ul><li>Meta Ads</li><li>TikTok Ads</li><li>Zone de chalandise</li></ul></article>
+      <article class="card rv"><span class="n">05</span><h3>Influence food</h3><p>Créateurs et foodies locaux, dégustations, ouvertures et lancements de produits orchestrés de A à Z.</p><ul><li>Créateurs locaux</li><li>Ouvertures</li><li>Lancements</li></ul></article>
+      <article class="card rv"><span class="n">06</span><h3>Lancement & ouverture</h3><p>Nouveau restaurant, nouvelle franchise ou nouveau menu : un plan de communication complet, avant, pendant et après le jour J.</p><ul><li>Teasing</li><li>Jour J</li><li>Relance</li></ul></article>
+    </div>
+
+    <p class="sub two rv">Solutions fast-food</p>
+    <div class="cards sol">
+      <article class="card rv"><span class="n">07</span><h3>Commande sur WhatsApp</h3><p>Un parcours de commande simple depuis vos réseaux : le client clique, choisit, commande. Avec chatbot pour répondre à toute heure.</p><ul><li>WhatsApp Business</li><li>Chatbot</li><li>Click & collect</li></ul></article>
+      <article class="card rv"><span class="n">08</span><h3>Menu digital & QR code</h3><p>Une carte en ligne toujours à jour, accessible par QR code en salle, depuis votre bio Instagram ou vos publicités.</p><ul><li>Menu en ligne</li><li>QR code</li><li>Lien en bio</li></ul></article>
+      <article class="card rv"><span class="n">09</span><h3>Fidélité & relance</h3><p>Programme de fidélité, offres par SMS ou WhatsApp et tableaux de bord pour faire revenir vos clients et suivre vos résultats.</p><ul><li>Fidélité</li><li>SMS & WhatsApp</li><li>Reporting</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="bridge" id="zones">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Là où nous sommes forts</span><h2>Deux marchés. Une seule équipe.</h2></div>
+      <p class="rv">On ne vend pas un menu de la même façon à Paris et à Abidjan. Nous adaptons plateformes, formats et ton à chaque territoire.</p>
+    </div>
+    <div class="bridge-grid">
+      <div class="zone rv">
+        <h3>France</h3>
+        <div class="clock"><span>Paris <b data-tz="Europe/Paris">--:--</b></span></div>
+        <p>Pour les enseignes indépendantes et les franchises qui veulent sortir du lot dans un marché très concurrentiel.</p>
+        <ul>
+          <li>Instagram, TikTok et Snapchat en priorité</li>
+          <li>Visibilité sur place, à emporter et en livraison</li>
+          <li>Avis en ligne et réputation de quartier</li>
+        </ul>
+      </div>
+      <div class="link" aria-hidden="true"><div>⇄</div></div>
+      <div class="zone af rv">
+        <h3>Afrique</h3>
+        <div class="clock"><span>Libreville <b data-tz="Africa/Libreville">--:--</b></span><span>Abidjan <b data-tz="Africa/Abidjan">--:--</b></span><span>Dakar <b data-tz="Africa/Dakar">--:--</b></span></div>
+        <p>Pour les fast-foods qui s'adressent à une clientèle jeune, mobile et très active sur les réseaux.</p>
+        <ul>
+          <li>Facebook, WhatsApp et TikTok au cœur des usages</li>
+          <li>Commande par messagerie et paiement mobile</li>
+          <li>Contenus légers, références et langues locales</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Notre méthode</span><h2>Quatre temps, zéro flou.</h2></div>
+      <p class="rv">Un cadre simple pour savoir à tout moment où en est votre projet et ce qui arrive ensuite.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Goûter</h3><p>On vient chez vous : la carte, la salle, la clientèle, vos comptes actuels. On regarde avant de conseiller.</p></div>
+      <div class="step rv"><h3>Cadrer</h3><p>Une stratégie, un calendrier éditorial et des objectifs choisis ensemble : visites, commandes, abonnés.</p></div>
+      <div class="step rv"><h3>Produire</h3><p>Tournages, visuels, publications, publicités et mise en place des solutions. Vous validez, on s'occupe du reste.</p></div>
+      <div class="step rv"><h3>Mesurer</h3><p>Un rapport clair, des enseignements concrets et des ajustements à chaque cycle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow">Contact</span>
+      <h2>Un fast-food à faire décoller ? <span>Écrivez-nous.</span></h2>
+      <p style="font-size:1.15rem;max-width:26em">Décrivez votre enseigne en quelques lignes. Nous revenons vers vous pour un premier échange, sans engagement.</p>
+      <div class="coords">
+        <div><h4>Zones</h4><p>France · Afrique</p></div>
+        <div><h4>E-mail</h4><p><a href="mailto:contact@sftbgroup.com">contact@sftbgroup.com</a></p></div>
+      </div>
+    </div>
+    <form id="form" class="rv">
+      <div class="row">
+        <label>Nom<input name="nom" required autocomplete="name"></label>
+        <label>Enseigne<input name="enseigne" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+        <label>Marché
+          <select name="marche"><option>France</option><option>Afrique</option><option>France & Afrique</option></select>
+        </label>
+      </div>
+      <label>Besoin principal
+        <select name="besoin"><option>Marketing sur les réseaux sociaux</option><option>Solutions de commande et fidélité</option><option>Les deux</option></select>
+      </label>
+      <label>Votre projet<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Envoyer ma demande <span class="arr">→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><i></i>SFTB<small>Group</small></a>
+    <nav><a href="#services">Marketing & solutions</a><a href="#zones">France & Afrique</a><a href="#contact">Contact</a></nav>
+    <span>© <span id="y"></span> SFTB Group. Tous droits réservés.</span>
+  </div>
+</footer>
+
+<script>
+// Adresse de réception du formulaire (à remplacer par la vraie)
+const CONTACT_EMAIL = "contact@sftbgroup.com";
+
+const header = document.querySelector("header");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 30), {passive:true});
+
+const burger = document.querySelector(".burger"), menu = document.getElementById("menu");
+burger.addEventListener("click", () => burger.setAttribute("aria-expanded", menu.classList.toggle("open")));
+menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+function tick(){
+  document.querySelectorAll("[data-tz]").forEach(el => {
+    el.textContent = new Date().toLocaleTimeString("fr-FR", {timeZone: el.dataset.tz, hour:"2-digit", minute:"2-digit"});
+  });
+}
+tick(); setInterval(tick, 20000);
+
+document.getElementById("y").textContent = new Date().getFullYear();
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = `Nom : ${d.get("nom")}\nEnseigne : ${d.get("enseigne")}\nE-mail : ${d.get("email")}\nMarché : ${d.get("marche")}\nBesoin : ${d.get("besoin")}\n\n${d.get("message")}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande de projet — " + d.get("nom"))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
